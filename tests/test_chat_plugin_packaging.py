@@ -119,17 +119,19 @@ class TestUpdateManifest:
     addon = json.loads((REPO / "plugin" / "addon.json").read_text())
     updates = json.loads((REPO / "plugin" / "updates.json").read_text())
 
-    def test_addon_points_at_the_committed_manifest(self):
-        assert self.addon["updateUrl"].endswith("/main/plugin/updates.json")
-        assert self.addon["updateUrl"].startswith("https://raw.githubusercontent.com/54yyyu/zotero-mcp/")
+    def test_addon_points_at_the_committed_manifest(self) -> None:
+        assert self.addon["homepage"] == "https://github.com/realihang/zotero-mcp"
+        assert self.addon["updateUrl"] == (
+            "https://raw.githubusercontent.com/realihang/zotero-mcp/main/plugin/updates.json"
+        )
 
     def test_manifest_is_for_the_addon_id(self):
         assert list(self.updates["addons"]) == [self.addon["id"]]
 
-    def test_each_update_is_well_formed(self):
+    def test_each_update_is_well_formed(self) -> None:
         for u in self.updates["addons"][self.addon["id"]]["updates"]:
             assert u["version"]
-            assert u["update_link"].startswith("https://")
+            assert u["update_link"].startswith(f"{self.addon['homepage']}/releases/download/")
             assert u["update_link"].endswith(f"/{self.addon['slug']}.xpi")
             assert u["update_hash"].startswith("sha256:")
             assert u["applications"]["zotero"]["strict_min_version"] == self.addon["minZotero"]

@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   docker:
+    if: github.repository == '54yyyu/zotero-mcp' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

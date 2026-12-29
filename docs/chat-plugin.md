@@ -6,36 +6,19 @@ The agent is not restricted by the panel: it can search the web, run shell comma
 
 ## Install
 
-You need Zotero 7 or newer (developed and tested on Zotero 10), [`zotero-cli`](cli.md) on your PATH (`uv tool install zotero-mcp-server`), and Node.js. The plugin ships inside the `zotero-mcp-server` wheel:
+This is an independent fork of [Zotero Agent](https://github.com/54yyyu/zotero-mcp). You need Zotero 7 or newer, Node.js and [`zotero-cli`](cli.md) on your PATH. You can install the CLI with `uv tool install zotero-mcp-server`. The upstream Python package includes its own copy of the plugin.
 
-```bash
-zotero-cli plugin           # where the .xpi is, and how to install it
-zotero-cli plugin --path    # just the path, for scripts
-zotero-cli plugin --reveal  # also show the file in your file manager
-```
+1. Download [zotero-agent.xpi](https://github.com/realihang/zotero-mcp/releases/latest/download/zotero-agent.xpi) from this fork's [releases](https://github.com/realihang/zotero-mcp/releases).
+2. In Zotero, choose **Tools → Plugins → gear → Install Plugin From File** and select that file.
+3. Check the version in the plugin manager. The fork uses the same plugin ID as upstream, so it replaces an existing installation. Keep a backup of your Zotero profile before changing versions.
 
-In Zotero: **Tools > Plugins**, click the gear, **Install Plugin From File**, and choose that file. The plugin updates itself from `plugin/updates.json` in this repository. You can also download `zotero-agent.xpi` from the [GitHub release](https://github.com/54yyyu/zotero-mcp/releases/latest).
+The fork's update manifest is [plugin/updates.json](../plugin/updates.json). If you prefer manual upgrades, disable automatic updates for this plugin in Zotero. To install an older build, use the XPI attached to its release.
 
-### Let your agent do it
-
-Paste this to Claude Code, Codex, pi, OpenCode or any other agent that has a shell:
-
-```text
-Install the Zotero Agent plugin for me. Make sure zotero-cli is installed (`uv tool install zotero-mcp-server`,
-or `pipx install zotero-mcp-server`), then run `zotero-cli plugin --reveal`: it prints the path of zotero-agent.xpi
-and shows it in my file manager. If it says the file is missing, download
-https://github.com/54yyyu/zotero-mcp/releases/latest/download/zotero-agent.xpi instead. Zotero cannot install a
-plugin from the command line, so finish by telling me the one step I do myself: in Zotero, Tools > Plugins, the
-gear, Install Plugin From File, and choose that file.
-```
-
-The agent does everything except the last click: Zotero offers no supported way to install a plugin from outside (opening the file with Zotero offers to import it as a library, and a plugin dropped into the profile folder arrives switched off), so the file picker stays a human step.
-
-From a source checkout there is no packaged copy; build it with `npm ci && npm run build` in `plugin/`, which writes `plugin/dist/zotero-agent.xpi`. `zotero-cli plugin` finds that one too.
+To build from source, use Node.js 24 or newer. Run `npm ci`, `npm run typecheck` and `npm run build` inside `plugin/`. The result is `plugin/dist/zotero-agent.xpi`.
 
 ## First run
 
-Open the panel from the toolbar button. The first time, a short welcome has you choose your agent (Claude Code, Codex, pi or OpenCode, each marked ready or not), then runs a check that lists what is missing and, where it can, offers a one-click fix. "Skip setup" leaves it for later; the dot at the top of the panel always shows what is missing. The check covers:
+Open the panel from the toolbar button. The first time, a short welcome has you choose your agent (Claude Code, Codex, Antigravity, pi or OpenCode, each marked ready or not), then runs a check that lists what is missing and, where it can, offers a one-click fix. "Skip setup" leaves it for later; the dot at the top of the panel always shows what is missing. The check covers:
 
 - Zotero's local API is reachable. In Zotero's settings, turn on "Allow other applications on this computer to communicate with Zotero".
 - Writes are authorized (Zotero 10 or newer). Run `zotero-mcp authorize-local` once and choose "Always Allow".

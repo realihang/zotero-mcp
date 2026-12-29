@@ -1,10 +1,9 @@
 // Regenerate updates.json, the manifest Zotero polls (addon.json "updateUrl") to find a newer version.
 //   node scripts/release-updates.mjs <tag | xpi-url> [--xpi <file>]
 //
-// To release:
-//   1. Tag the repo (release.yml builds the xpi and attaches it to that GitHub release).
-//   2. node scripts/release-updates.mjs v0.14.0   (fetches the released xpi and hashes it)
-//   3. Commit updates.json to main; installed plugins read it from there.
+// Fork releases use the XPI built from plugin/. See docs/agent-fork.md.
+// Pass --xpi with the exact file to be uploaded, or omit it to fetch a published XPI.
+// Commit updates.json to main so installed plugins can read it.
 // Hash the file that was released, not a local rebuild: zip output is not reproducible, so a local
 // build hashes differently and Zotero would refuse the update. --xpi hashes a file you downloaded
 // from the release instead of fetching it. The version comes from addon.json: bump it before tagging.

@@ -11,13 +11,40 @@
 
 ## Zotero Agent 增强版
 
-这是基于 [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) 独立维护的分支，主要改进 Zotero 里的聊天侧栏。支持多会话标签、按论文查看历史、独立图片窗口、复制原图和回答中引导 Codex。
+这是基于 [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) 独立维护的分支，改进集中在 [Zotero 聊天侧栏](plugin/)。你可以让智能体在后台总结一篇论文，切到另一个标签讨论实验结果，再切回来接着看刚才那一段。
 
-**[下载最新版 XPI](https://github.com/realihang/zotero-mcp/releases/latest/download/zotero-agent.xpi)** · [历史版本](https://github.com/realihang/zotero-mcp/releases) · [安装与版本说明](docs/agent-fork.md)
+**[下载最新版 XPI](https://github.com/realihang/zotero-mcp/releases/latest/download/zotero-agent.xpi)** · [历史版本](https://github.com/realihang/zotero-mcp/releases) · [安装与回退](docs/agent-fork.md) · [English guide](docs/chat-plugin.md)
 
-在 Zotero 的「工具 → 插件 → 齿轮 → 从文件安装插件」中选择下载的文件。增强版沿用上游插件 ID，安装后会替换同 ID 的原版。下方的 Python 包和命令行工具由上游提供。
+### 0.18.10 改进了什么
+
+| 功能 | 使用方法 |
+| --- | --- |
+| 多会话标签 | 点顶部的 **＋** 新建对话。切换标签保留各自的阅读位置和草稿，从历史记录打开则跳到最新消息。关闭标签后仍能从历史找回已保存的对话。 |
+| 后台回答 | 切换对话时，原会话继续生成。历史列表会标出哪些对话正在回答、哪些在等待授权。 |
+| 按论文查找对话 | 打开论文后，历史列表上方的「当前文章」显示相关对话。对比多篇论文的对话会出现在每篇被引用的论文下。回到文献库后只显示「全部对话」。 |
+| 对话标题 | 自动命名会过滤通用的助手介绍和提示词模板，优先显示具体任务、论文或图表编号，例如「图 1 中文翻译」。手动命名的标题会保留。 |
+| 轮次导航 | 悬停在侧边刻度上预览问题和回答，点击跳转。回答结束或停止后，可以编辑或撤销已发送的问题。 |
+| 图片查看与复制 | 点击缩略图或链接，在独立窗口查看会话工作目录中的 PNG、JPEG 或 WebP 图片。点「复制为图片」或在图片窗口按 `Ctrl+C` / `Cmd+C`，按原分辨率复制。 |
+| 三栏布局 | 同时打开 PDF、笔记和聊天时，侧栏会按可用宽度收窄，尽量让发送按钮保持可见。关闭笔记后恢复原宽度。 |
+| Windows 本地听写 | 点击麦克风开始说话，再点一次结束。识别结果填入输入框，修改确认后手动发送。 |
+
+### 智能体接入与交互
+
+- 使用 **Antigravity 订阅**时，先安装 Antigravity CLI，在终端运行 `agy acp --login` 登录，然后在侧栏选择 Antigravity。
+- 使用 Codex 订阅登录后，如果当前模型和会话支持，可在模型菜单中开启 **Fast**。推理强度可以单独调整，Fast 可能消耗更多订阅额度。
+- **回答中引导 Codex** 需要支持引导的桥接程序。回答过程中输入补充要求，例如「只比较两篇论文的实验设计」，点击「引导」或使用发送快捷键。每次只发送新增文字，确认送达后可以继续补充。
+
+> **编辑和撤销只影响侧栏历史。** 选择「编辑问题」或「撤销到此处」并确认后，该问题及后续消息会从本地对话中移除，原问题回到输入框。再次发送会开启新的智能体会话并带上部分保留的上下文，可能额外消耗 token。原智能体会话和已经写入的笔记、文件都会保留。
+
+### 安装增强版
+
+准备好 Zotero 7 或更高版本、Node.js 和 [`zotero-cli`](docs/cli.md)。增强版与上游插件共用 ID，安装会替换原版，建议先备份 Zotero 配置目录。
+
+从本仓库下载 [`zotero-agent.xpi`](https://github.com/realihang/zotero-mcp/releases/latest/download/zotero-agent.xpi)，在 Zotero 中选择「工具 → 插件 → 齿轮 → 从文件安装插件」。上游 Python 包中的 `zotero-cli plugin` 会指向随包附带的原版。
 
 **Independent Zotero Agent fork.** Use the [XPI from this fork](https://github.com/realihang/zotero-mcp/releases/latest/download/zotero-agent.xpi) for the enhanced panel. Installing it replaces the upstream plugin with the same ID. [Plugin guide](docs/chat-plugin.md).
+
+---
 
 <p align="center">
   <b>Your Zotero library, in every AI agent.</b><br>
@@ -178,6 +205,10 @@ So the skill saves context before it is used, and on every request where Zotero 
 ## Zotero Agent: chat inside Zotero
 
 Use Claude Code, Codex, Antigravity, pi or OpenCode beside the PDF you are reading. The panel passes the current paper and page to the agent, which can use `zotero-cli` and cite pages with clickable Zotero links. See the [plugin guide](docs/chat-plugin.md) for setup and controls.
+
+In this fork, switch tabs to keep your reading position and draft while replies continue in the background. Open a chat from History to see its latest message. A comparison appears under each paper it references.
+
+Use the side markers to preview earlier turns, open figures in separate windows and copy them at full resolution. Windows dictation inserts an editable draft. Supported Codex sessions let you steer a running reply or choose Fast in the model menu. [Editing or undoing a question](docs/chat-plugin.md#while-the-agent-works) changes the panel's local history. Sending again starts a fresh agent session.
 
 <p align="center">
   <picture>

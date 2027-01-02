@@ -2,7 +2,7 @@
   "name": "Zotero Agent",
   "id": "chat@zotero-mcp",
   "slug": "zotero-agent",
-  "version": "0.18.14",
+  "version": "0.18.18",
   "description": "Independently maintained Zotero Agent fork with chat tabs, paper history, image viewing and Codex steering.",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://github.com/realihang/zotero-mcp",

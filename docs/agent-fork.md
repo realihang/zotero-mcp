@@ -11,7 +11,7 @@
 
 上游 Python 包里的 `zotero-cli plugin` 会定位到随包附带的版本。安装增强版时请使用本仓库下载的 XPI。
 
-## 开发分支 0.18.18
+## [0.18.18](https://github.com/realihang/zotero-mcp/releases/tag/v0.18.18)
 
 - 在回答下点「追问」，可以在独立小窗里连续提问。选中文字时只带上选区，否则带上本轮问答。关闭小窗会清空临时内容，主线不增加消息。
 - Codex、Claude Code 和 Antigravity 支持在回答过程中追加引导。Claude Code 和 Codex 需要桥接程序声明支持，Antigravity 需要 1.5.0 或更新版本。Fast 仍限符合条件的 Codex 订阅。
@@ -40,6 +40,6 @@ npm run typecheck
 npm run build
 ```
 
-版本号在 `plugin/addon.json`。固定待发布的 `dist/zotero-agent.xpi` 后，用 `node scripts/release-updates.mjs v0.18.10 --xpi dist/zotero-agent.xpi` 生成本次更新清单。下一版替换标签和版本号。将同一份 XPI 上传至对应 GitHub Release，再下载验证 SHA-256。重新打包可能改变压缩文件的校验值。
+版本号在 `plugin/addon.json`。固定待发布的 `dist/zotero-agent.xpi` 后，用 `node scripts/release-updates.mjs v0.18.18 --xpi dist/zotero-agent.xpi` 生成本次更新清单。下一版替换标签和版本号。将同一份 XPI 上传至对应 GitHub Release，再下载验证 SHA-256。重新打包可能改变压缩文件的校验值。
 
 需要向上游贡献时，从最新的 `upstream/main` 单独创建 `feature/*` 分支，只带入该功能需要的代码、文档和测试。合入上游改动时，先在 `dev` 验证插件兼容性、更新地址和发布配置。
